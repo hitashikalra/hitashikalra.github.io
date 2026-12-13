@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hitashi Kalra · Portfolio Depot</title>
+<meta name="description" content="Hitashi Kalra. CS at Drexel. Data engineering, AI research and a pile of shipping containers.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+@property --w{syntax:'<length>';inherits:true;initial-value:200px}
+@property --h{syntax:'<length>';inherits:true;initial-value:86px}
+@property --d{syntax:'<length>';inherits:true;initial-value:80px}
+@property --rx{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --ry{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --rz{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --lift{syntax:'<length>';inherits:false;initial-value:0px}
+
+:root{
+  --clash:'Clash Display','Arial Black',system-ui,sans-serif;
+  --cab:'Cabinet Grotesk',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --ease:cubic-bezier(.55,0,.25,1);
+  --navh:72px;
+  --pad:48px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+body{
+  font-family:var(--cab);color:#fff;min-height:100vh;
+  background:linear-gradient(180deg,#0f74e0 0%,#1f93f2 55%,#46b8ff 100%) fixed;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+
+/* ---------- nav ---------- */
+nav{height:var(--navh);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);position:relative;z-index:20}
+.logo{font-family:var(--clash);font-weight:700;font-size:30px;letter-spacing:-.03em;text-decoration:none;width:112px;line-height:1;display:inline-flex;align-items:baseline}
+.logo i{font-style:normal;color:#ffd23f;font-size:40px;line-height:0}
+.links{display:flex;gap:8px}
+.links button{background:none;border:0;cursor:pointer;font-weight:700;font-size:15px;color:#e6f3ff;padding:8px 14px;border-radius:30px;transition:background .2s}
+.links button:hover,.links button:focus-visible{background:rgba(255,255,255,.16);outline:none}
+.talk{font-family:var(--clash);font-weight:600;font-size:17px;text-decoration:none;padding:9px 18px;border:1.5px solid rgba(255,255,255,.7);border-radius:40px;transition:background .2s,color .2s}
+.talk:hover{background:#fff;color:#0f74e0}
+
+/* ---------- stage ---------- */
+.stage{
+  position:relative;height:calc(100svh - var(--navh));min-height:600px;overflow:hidden;
+  background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:44px 44px;background-position:-1px -1px;
+}
+.depot{position:absolute;top:16px;left:var(--pad);font-size:11px;letter-spacing:.22em;font-weight:700;color:#d7ecff;z-index:4}
+.depot b{color:#ffd23f}
+.backword{
+  position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+  font-family:var(--clash);font-weight:700;font-size:clamp(90px,19vw,330px);letter-spacing:-.04em;line-height:1;color:#fff;white-space:nowrap;
+}
+
+/* ---------- rail + claw ---------- */
+.rail{position:absolute;left:0;right:0;top:56px;height:16px;z-index:3;
+  background:linear-gradient(180deg,#ffffff 0%,#e9eef5 55%,#c9d3df 100%);
+  box-shadow:0 6px 16px rgba(5,50,130,.35),inset 0 1px 0 #fff}
+.rail::after{content:"";position:absolute;left:0;right:0;top:7px;border-top:2px dashed rgba(90,110,140,.28)}
+.claw{position:absolute;inset:0;z-index:3;pointer-events:none}
+.claw>*{position:absolute}
+.carriage{width:68px;height:34px;top:47px;border-radius:12px;
+  background:linear-gradient(180deg,#fff,#dde4ec);box-shadow:0 6px 14px rgba(5,50,130,.35),inset 0 -3px 0 rgba(0,0,0,.06)}
+.carriage::before,.carriage::after{content:"";position:absolute;top:6px;width:10px;height:10px;border-radius:50%;background:#8b98a8;box-shadow:inset 0 2px 2px rgba(0,0,0,.3)}
+.carriage::before{left:9px}.carriage::after{right:9px}
+.rod{width:6px;top:78px;background:linear-gradient(90deg,#9aa6b4,#ffffff 50%,#9aa6b4);border-radius:3px}
+.head{width:72px;height:34px;border-radius:13px;background:linear-gradient(180deg,#fff,#d9e1ea);box-shadow:0 8px 18px rgba(5,50,130,.35),inset 0 -3px 0 rgba(0,0,0,.07)}
+.head::after{content:"";position:absolute;left:50%;top:9px;width:18px;height:6px;margin-left:-9px;border-radius:4px;background:#ffd23f}
+.finger{height:10px}
+.finger .arm{position:absolute;left:0;right:0;top:0;height:10px;border-radius:6px;background:linear-gradient(180deg,#fff,#d4dce6);box-shadow:0 4px 10px rgba(5,50,130,.3)}
+.finger .tip{position:absolute;top:2px;width:12px;border-radius:6px 6px 8px 8px;background:linear-gradient(90deg,#d4dce6,#fff 45%,#d4dce6);box-shadow:0 6px 12px rgba(5,50,130,.3);transform-origin:50% 0;transition:transform .24s cubic-bezier(.34,1.8,.64,1)}
+.finger.l .tip{left:-2px}.finger.r .tip{right:-2px}
+.claw.open .finger.l .tip{transform:rotate(16deg)}
+.claw.open .finger.r .tip{transform:rotate(-16deg)}
+
+/* ---------- containers ---------- */
+.pile{position:absolute;inset:0;z-index:2;perspective:1700px;perspective-origin:50% 35%}
+.ctr{
+  position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  transform:translate(-50%,-50%) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  --ribs:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,transparent 2px 5px,rgba(0,0,0,.17) 5px 7px,transparent 7px 10px);
+}
+.ctr:not(.held):hover,.ctr:not(.held):focus-within{--lift:-10px}
+.face{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid rgba(0,0,0,.25)}
+.f-back{inset:0;background:var(--ribs),var(--dk);transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+.f-l,.f-r,.i-l,.i-r{width:var(--d);height:var(--h);top:0;left:calc((var(--w) - var(--d)) / 2)}
+.f-l,.f-r{background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(0,0,0,.35) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),var(--ribs),var(--dk)}
+.f-l{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.f-r{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.f-t,.f-b,.i-t,.i-b{width:var(--w);height:var(--d);left:0;top:calc((var(--h) - var(--d)) / 2)}
+.f-t{background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,.16)),var(--ribs),var(--c);transform:rotateX(90deg) translateZ(calc(var(--h) / 2))}
+.f-b{background:var(--dk);transform:rotateX(-90deg) translateZ(calc(var(--h) / 2))}
+.i-back{inset:0;transform:translateZ(calc(var(--d) / -2 + 1px));
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 6px,rgba(0,0,0,.12) 6px 8px,transparent 8px 12px),#0f1b3d}
+.i-l{transform:rotateY(90deg) translateZ(calc(var(--w) / -2 + 1px));background:#0a1430}
+.i-r{transform:rotateY(-90deg) translateZ(calc(var(--w) / -2 + 1px));background:#0a1430}
+.i-t{transform:rotateX(-90deg) translateZ(calc(var(--h) / -2 + 1px));background:#08112a}
+.i-b{transform:rotateX(90deg) translateZ(calc(var(--h) / -2 + 1px));background:#0c1735}
+
+/* the front is the button, made of two doors */
+.front{position:absolute;inset:0;padding:0;margin:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transform:translateZ(calc(var(--d) / 2));border-radius:0}
+.front:focus{outline:none}
+.door{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform .45s var(--ease)}
+.door.l{left:0;transform-origin:0 50%}
+.door.r{right:0;transform-origin:100% 50%}
+.ctr.open .door{transition:transform .75s cubic-bezier(.3,1.45,.55,1)}
+.ctr.open .door.l{transform:rotateY(-122deg)}
+.ctr.open .door.r{transform:rotateY(122deg)}
+.ctr.open,.ctr.open .front{pointer-events:none}
+.ctr.open .i-back{pointer-events:auto}
+.dout,.din{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border:1px solid rgba(0,0,0,.25)}
+.dout{background:var(--ribs),var(--c)}
+.door.l .dout{border-right:2px solid rgba(0,0,0,.35)}
+.door.r .dout{border-left:1px solid rgba(0,0,0,.2)}
+.din{transform:rotateY(180deg);background:var(--ribs),var(--dk)}
+.lbl{position:absolute;top:calc(var(--h) * .1);font-family:var(--clash);font-weight:700;text-transform:uppercase;color:#fff;
+  font-size:calc(var(--h) * var(--lk,.28));line-height:.84;letter-spacing:-.01em;white-space:nowrap;text-align:left;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+.door.l .lbl{left:calc(var(--w) * .06)}
+.door.r .lbl{left:calc(var(--w) * .06 - var(--w) / 2)}
+.tag{position:absolute;right:calc(var(--w) * .035);bottom:calc(var(--h) * .07);font-family:var(--cab);font-weight:800;font-size:calc(var(--h) * .1);letter-spacing:.2em;color:rgba(255,255,255,.9)}
+.front:focus-visible .dout{box-shadow:inset 0 0 0 3px #ffd23f}
+
+/* inside content */
+.inside{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:5% 7%;font-size:calc(var(--w) * var(--ik,.024));color:#d9e2f2;text-align:left}
+.content{opacity:0;transition:opacity .4s ease;max-width:100%}
+.ctr.open .content{opacity:1;transition:opacity .5s ease .3s}
+.kick{font-weight:800;font-size:.72em;letter-spacing:.22em;color:var(--ac);margin:0 0 .5em}
+.content h2{font-family:var(--clash);font-weight:600;font-size:2em;line-height:1.02;margin:0 0 .45em;color:#fff;letter-spacing:-.01em}
+.content h2:focus{outline:none}
+.content h2 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--ac);letter-spacing:0}
+.content p{margin:0 0 .5em;line-height:1.38}
+.content ul{list-style:none;margin:0;padding:0}
+.content li{padding:.28em 0;border-top:1px solid rgba(255,255,255,.1);line-height:1.3}
+.content li b{color:#fff;font-weight:700}
+.content li span{color:#9fb0cc}
+.content a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
+.content a:hover{color:#fff;border-color:var(--ac)}
+.chips{display:flex;flex-wrap:wrap;gap:.35em}
+.chips span{border:1px solid rgba(255,255,255,.25);border-radius:2em;padding:.18em .7em;font-weight:700;font-size:.9em;color:#fff}
+.small{font-size:.8em;color:#9fb0cc;margin-top:.6em!important}
+.content{max-height:100%;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.6em 1.4em;align-items:start}
+.two p{font-size:.9em}
+.mini{border-top:1px solid rgba(255,255,255,.14);padding-top:.35em;font-size:.84em;line-height:1.3}
+.mini b{display:block;color:#fff;font-size:1.08em}
+.mini i{display:block;font-style:normal;color:var(--ac);font-weight:700;font-size:.86em;margin:.1em 0 .2em}
+.mini span{display:block;color:#b8c5dc}
+.tight li{font-size:.84em;padding:.2em 0}
+.sub{font-size:.7em!important;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--ac);margin:0 0 .2em!important}
+.mini a{border:0}
+.ctr.small{--ik:.021}
+.ctr.small .two{row-gap:.35em}
+.rows>div{display:grid;grid-template-columns:7.5em 1fr;gap:.6em;align-items:start;margin-bottom:.45em}
+.rows i{font-style:normal;font-weight:800;font-size:.7em;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);padding-top:.5em}
+.rows .chips span{font-size:.78em;padding:.12em .6em}
+.rows .chips{gap:.28em}
+.rows>div{margin-bottom:.38em!important}
+.ctas{display:flex;flex-wrap:wrap;gap:.45em;margin-top:.6em}
+.ctas .cta{margin:0}
+.links-list{margin-top:.7em!important}
+.links-list a{display:flex;justify-content:space-between;gap:1em;border:0!important;padding:.15em 0}
+.links-list a span{color:#b8c5dc}
+.links-list a:hover span{color:#fff}
+.cta{display:inline-block;margin-top:.3em;margin-right:.4em;background:var(--ac);color:#0f1b3d!important;font-weight:800;border-radius:2em;padding:.4em 1em;border:0!important}
+.cta.ghost{background:none;color:#fff!important;border:1px solid rgba(255,255,255,.4)!important}
+
+.pill{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:4;font-size:12px;font-weight:800;letter-spacing:.2em;
+  padding:9px 18px;border-radius:30px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.35)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media (max-width:700px){
+  :root{--navh:108px;--pad:14px}
+  nav{flex-wrap:wrap;align-content:center;row-gap:6px;padding-top:6px}
+  .logo{width:92px;font-size:25px}
+  .links{order:3;width:100%;justify-content:center;gap:2px}
+  .links button{font-size:14px;padding:6px 10px}
+  .talk{font-size:15px;padding:7px 14px}
+  .stage{--lk:.25;--ik:.036}
+  .depot,.pill{display:none}
+  .two{grid-template-columns:1fr}
+  .stage .ctr.small{--ik:.034}
+  .rail{top:28px}.carriage{top:19px}.rod{top:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="logo" href="#" aria-label="Hitashi Kalra, home">hitashi<i>.</i></a>
+  <div class="links">
+    <button data-go="1">Work</button>
+    <button data-go="2">Research</button>
+    <button data-go="5">About</button>
+    <button data-go="6">Contact</button>
+  </div>
+  <a class="talk" href="mailto:hitashikalrawork@gmail.com">Let's Talk ↗</a>
+</nav>
+
+<main class="stage" id="stage">
+  <h1 class="sr">Hitashi Kalra, portfolio</h1>
+  <div class="depot">HITASHI'S DEPOT · <b>7 CONTAINERS</b> · 2026</div>
+  <div class="backword" aria-hidden="true">PORTFOLIO</div>
+
+  <div class="pile" id="pile"></div>
+
+  <div class="rail" aria-hidden="true"></div>
+  <div class="claw open" id="claw" aria-hidden="true">
+    <div class="carriage"></div>
+    <div class="rod"></div>
+    <div class="head"></div>
+    <div class="finger l"><div class="arm"></div><div class="tip"></div></div>
+    <div class="finger r"><div class="arm"></div><div class="tip"></div></div>
+  </div>
+
+  <div class="pill" aria-hidden="true">PICK A CONTAINER ↓</div>
+</main>
+
+<!-- container content lives here, the script builds the boxes from it -->
+<template id="data">
+  <section data-c="#e5322d" data-dk="#a91f1b" data-ac="#ff7a6e" data-l1="PORT" data-l2="FOLIO" data-tag="HITASHI" data-name="Portfolio">
+    <p class="kick">01 / HELLO</p>
+    <h2 tabindex="-1">Hi, I'm <em>Hitashi.</em></h2>
+    <p>I build AI and data systems people use. CS senior at Drexel, graduating June 2027. Author of DirtyBench, ex-InterDigital and Portnoff Law.</p>
+    <p>Open to SWE, AI, forward deployed and data roles. Every container in this pile holds a piece of my work.</p>
+  </section>
+
+  <section data-c="#f26a1f" data-dk="#b84a10" data-ac="#ff9d5c" data-l1="THE" data-l2="WORK" data-tag="02" data-small="1" data-name="The work">
+    <p class="kick">02 / SELECTED WORK · <a href="https://github.com/hitashikalra" target="_blank" rel="noopener">ALL 18 REPOS ↗</a></p>
+    <h2 tabindex="-1">The <em>work.</em></h2>
+    <div class="two">
+      <div class="mini"><b><a href="https://github.com/hitashikalra/tokenscope" target="_blank" rel="noopener">tokenscope ↗</a></b><i>TypeScript · Node.js · CLI</i><span>Why you hit your Claude Code limit. npx tokenscope</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/triage-support-agent" target="_blank" rel="noopener">Triage ↗</a></b><i>Python · MCP · Salesforce</i><span>Support agent that drafts, a human approves.</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/clause-contract-rag" target="_blank" rel="noopener">Clause ↗</a></b><i>FastAPI · Bedrock · RAG</i><span>Contract Q&amp;A that cites the exact clause.</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/mini-jit-kernel-fusion" target="_blank" rel="noopener">Mini JIT kernel fusion ↗</a></b><i>PyTorch FX · Triton</i><span>Fuses pointwise PyTorch ops into one kernel.</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/paged-flash-attention" target="_blank" rel="noopener">Paged flash attention ↗</a></b><i>Triton · PyTorch</i><span>Decode attention over a paged KV cache.</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/tiled-cuda-gemm" target="_blank" rel="noopener">Tiled CUDA GEMM ↗</a></b><i>CUDA C++ · PyTorch</i><span>FP16 matmul with tiling and register blocking.</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/finnish-learning-analytics" target="_blank" rel="noopener">Finnish learning analytics ↗</a></b><i>DuckDB · dbt · Anki</i><span>Which Finnish words I keep forgetting.</span></div>
+      <div class="mini"><b><a href="https://github.com/hitashikalra/art-history-data-warehouse" target="_blank" rel="noopener">Art history warehouse ↗</a></b><i>Snowflake · dbt</i><span>The Met's collection as a warehouse.</span></div>
+    </div>
+  </section>
+
+  <section data-c="#1d55d8" data-dk="#123a9c" data-ac="#7fa6ff" data-l1="RE" data-l2="SEARCH" data-tag="03" data-name="Research">
+    <p class="kick">03 / RESEARCH</p>
+    <h2 tabindex="-1">Confidently <em>wrong.</em></h2>
+    <p>I wrote <b style="color:#fff">DirtyBench</b>, which hands AI data agents a messy warehouse and watches what they do. On clean data they got 87.5 to 95% right. On messy data, 0.9%. Most were wrong with no warning at all, which is a little terrifying.</p>
+    <p class="small">Earlier: STAR Scholar ML research with Dr. Yusuf. I cleaned 1,500 brain scans, pulled 30+ connectivity features and trained an SVM on them.</p>
+  </section>
+
+  <section data-c="#f6b919" data-dk="#c08a0a" data-ac="#ffd23f" data-l1="WORK" data-l2="LOG" data-tag="04" data-name="Experience">
+    <p class="kick">04 / EXPERIENCE</p>
+    <h2 tabindex="-1">Where I <em>clocked in.</em></h2>
+    <div class="two">
+      <div class="mini"><b>InterDigital</b><i>Salesforce engineer intern · 2026</i><span>GPT-4 tool that pulled terms from 3,000+ contracts. Airflow pipelines for a 4.5M-record migration.</span></div>
+      <div class="mini"><b>Portnoff Law</b><i>Data engineer intern · 2025</i><span>2M+ legal records into PostgreSQL. Attorney QA cut from 15 hours a week to 3.</span></div>
+      <div class="mini"><b>JSW</b><i>AI/ML engineer · 2024</i><span>RAG over 3,700+ contracts with Llama and Pinecone. Accuracy up 35%, latency down 47%.</span></div>
+      <div class="mini"><b>Drexel STAR</b><i>ML research intern · 2023</i><span>Top 1% of the incoming class. Brain scan pipeline that cut manual work 49%.</span></div>
+    </div>
+  </section>
+
+  <section data-c="#97a1ad" data-dk="#6c7682" data-ac="#cfd7e1" data-l1="TOOL" data-l2="KIT" data-tag="05" data-small="1" data-name="Toolkit">
+    <p class="kick">05 / TOOLKIT</p>
+    <h2 tabindex="-1">What's in the <em>box.</em></h2>
+    <div class="rows">
+      <div><i>languages</i><div class="chips"><span>Python</span><span>SQL</span><span>Java</span><span>C/C++</span><span>CUDA</span><span>TypeScript</span><span>JavaScript</span><span>Bash</span><span>PowerShell</span><span>SOQL</span></div></div>
+      <div><i>AI / ML</i><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Triton</span><span>scikit-learn</span><span>OpenCV</span><span>LLMs</span><span>RAG</span><span>MCP</span><span>Amazon Bedrock</span><span>Pinecone</span><span>Llama</span><span>Claude Code</span></div></div>
+      <div><i>data</i><div class="chips"><span>PySpark</span><span>Airflow</span><span>Kafka</span><span>dbt</span><span>Delta Lake</span><span>Databricks</span><span>Snowflake</span><span>PostgreSQL</span><span>DuckDB</span><span>OpenSearch</span><span>Microsoft Fabric</span><span>Azure Synapse</span><span>Power BI</span><span>Pandas</span><span>NumPy</span></div></div>
+      <div><i>build + cloud</i><div class="chips"><span>AWS (EC2, Lambda)</span><span>FastAPI</span><span>Flask</span><span>React</span><span>Node.js</span><span>Docker</span><span>Linux</span><span>Git</span><span>GitHub Actions</span><span>Grafana</span><span>Salesforce</span><span>Jira</span></div></div>
+      <div><i>practices</i><div class="chips"><span>ETL</span><span>CI/CD</span><span>REST APIs</span><span>Data governance</span><span>Agile</span></div></div>
+    </div>
+    <p class="small">AWS Cloud Practitioner · Databricks Data Engineer Associate</p>
+  </section>
+
+  <section data-c="#e5322d" data-dk="#a91f1b" data-ac="#ff7a6e" data-l1="ABOUT" data-l2="ME" data-tag="06" data-name="About me">
+    <p class="kick">06 / ABOUT ME</p>
+    <h2 tabindex="-1">A little about <em>me.</em></h2>
+    <div class="two">
+      <div>
+        <p>I grew up in Kangra, a small village in the Himalayas, and I still name side projects after it.</p>
+        <p>My favorite kind of project: sit with one team, find the thing eating their week, and build it away.</p>
+        <p>I speak seven languages. Off the keyboard, I love making oil pastel paintings.</p>
+      </div>
+      <div>
+        <p class="sub">fellowships + programs</p>
+        <ul class="tight">
+          <li><b>Netflix X Formation</b> <span>· fellow</span></li>
+          <li><b>Break Through Tech</b> <span>· AI/ML fellow</span></li>
+          <li><b>Goldman Sachs X RTC</b> <span>· SWE bootcamp</span></li>
+          <li><b>Lovable SheBuilds</b> <span>· builder</span></li>
+          <li><b>WiCS</b> <span>· peer mentor</span></li>
+          <li><b>NY Academy of Sciences</b> <span>· Junior Academy</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section data-c="#2546b8" data-dk="#172f80" data-ac="#8fa8ff" data-l1="SAY" data-l2="HELLO" data-tag="07" data-name="Say hello">
+    <p class="kick">07 / SAY HELLO</p>
+    <h2 tabindex="-1">Got a <em>role?</em></h2>
+    <p>Hiring for SWE, AI, forward deployed or data roles, or want to talk research? Say hi in any of my seven languages.</p>
+    <div class="ctas">
+      <a class="cta" href="mailto:hitashikalrawork@gmail.com">hitashikalrawork@gmail.com ↗</a>
+      <a class="cta ghost" href="https://www.linkedin.com/in/hitashikalra/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="cta ghost" href="https://github.com/hitashikalra" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </section>
+</template>
+
+<script>
+(()=>{
+const E='cubic-bezier(.55,0,.25,1)';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.getElementById('stage'),pile=document.getElementById('pile'),claw=document.getElementById('claw');
+const parts={car:claw.querySelector('.carriage'),rod:claw.querySelector('.rod'),head:claw.querySelector('.head'),
+  fl:claw.querySelector('.finger.l'),fr:claw.querySelector('.finger.r')};
+const tipL=parts.fl.querySelector('.tip'),tipR=parts.fr.querySelector('.tip');
+
+/* pile layout: x, y as fractions of the stage, then rotateX, rotateY, rotateZ */
+const DESK=[[.48,.70,-14,-24,6],[.13,.86,-16,28,16],[.36,.90,-12,-20,-10],[.60,.88,-14,24,12],[.86,.86,-16,-30,-14],[.25,.71,-14,30,-12],[.73,.71,-14,-26,16]];
+const PHONE=[[.50,.68],[.17,.91],[.50,.93],[.84,.90],[.20,.77],[.52,.79],[.82,.76]];
+
+/* build the containers */
+const boxes=[];
+document.getElementById('data').content.querySelectorAll('section').forEach((sec,i)=>{
+  const d=sec.dataset,el=document.createElement('div');
+  el.className='ctr'+(d.small?' small':'');
+  el.style.setProperty('--c',d.c);el.style.setProperty('--dk',d.dk);el.style.setProperty('--ac',d.ac);
+  const lbl=`<span class="lbl">${d.l1}<br>${d.l2}</span>`;
+  el.innerHTML=`
+    <div class="face f-back"></div><div class="face f-l"></div><div class="face f-r"></div><div class="face f-t"></div><div class="face f-b"></div>
+    <div class="face i-l"></div><div class="face i-r"></div><div class="face i-t"></div><div class="face i-b"></div>
+    <div class="face i-back"><div class="inside" inert><div class="content"></div></div></div>
+    <button class="front" aria-label="Open container: ${d.name}">
+      <span class="door l"><span class="dout">${lbl}</span><span class="din"></span></span>
+      <span class="door r"><span class="dout">${lbl}<span class="tag">${d.tag}</span></span><span class="din"></span></span>
+    </button>`;
+  el.querySelector('.content').append(...sec.cloneNode(true).childNodes);
+  el.querySelector('.front').addEventListener('click',()=>pick(i));
+  pile.appendChild(el);
+  boxes.push({el,inside:el.querySelector('.inside'),heading:el.querySelector('h2')});
+});
+
+/* geometry */
+let G={};
+function layout(){
+  const SW=stage.clientWidth,SH=stage.clientHeight,phone=SW<=700;
+  const W=phone?Math.min(170,SW*.38):Math.max(200,Math.min(310,SW*.2));
+  const h=phone?W*.6:W*.43,d=phone?W*.56:W*.4;
+  const k=phone?Math.min(2.4,SW*.84/W):(SW<1100?Math.min(2.4,SW*.6/W):1.95);
+  const railY=phone?28:56,armBase=railY+22+20;  // rod starts at railY+22, arms sit 20px into the head
+  const liftRod=phone?24:36,H=h*k*(phone?1.7:1.3);
+  G={SW,SH,phone,W,h,d,railY,armBase,
+    pile:(phone?PHONE:DESK).map((p,i)=>{const t=DESK[i];return{x:p[0]*SW,y:p[1]*SH,w:W,h,d,rx:t[2],ry:t[3]*(phone?.55:1),rz:t[4]*(phone?.6:1)}}),
+    lift:{x:SW/2,y:armBase+liftRod+14+H/2,w:W*k,h:H,d:d*k,rx:-7,ry:phone?-6:-11,rz:0}};
+}
+const rodFor=s=>Math.max(16,s.y-s.h/2-14-G.armBase);
+
+function setBox(i,s,dur){
+  const el=boxes[i].el,t=dur?['left','top','--w','--h','--d','--rx','--ry','--rz'].map(p=>`${p} ${dur}s ${E}`).join(','):'none';
+  el.style.transition=(t==='none'?'':t+',')+'--lift .25s ease';
+  el.style.left=s.x+'px';el.style.top=s.y+'px';
+  el.style.setProperty('--w',s.w+'px');el.style.setProperty('--h',s.h+'px');el.style.setProperty('--d',s.d+'px');
+  el.style.setProperty('--rx',s.rx+'deg');el.style.setProperty('--ry',s.ry+'deg');el.style.setProperty('--rz',s.rz+'deg');
+}
+function setClaw(x,rod,s,dur){
+  const t=dur?`left ${dur}s ${E},top ${dur}s ${E},width ${dur}s ${E},height ${dur}s ${E}`:'none';
+  const span=s.w*1.06,flen=14+s.h*.8,arm=G.armBase+rod,headTop=G.railY+22+rod;
+  for(const p of Object.values(parts))p.style.transition=t;
+  tipL.style.transition=tipR.style.transition=(dur?`height ${dur}s ${E},`:'')+'transform .24s cubic-bezier(.34,1.8,.64,1)';
+  parts.car.style.left=x-34+'px';
+  parts.rod.style.left=x-3+'px';parts.rod.style.height=rod+4+'px';
+  parts.head.style.left=x-36+'px';parts.head.style.top=headTop+'px';
+  parts.fl.style.left=x-span/2+'px';parts.fl.style.width=span/2+'px';parts.fl.style.top=arm+'px';
+  parts.fr.style.left=x+'px';parts.fr.style.width=span/2+'px';parts.fr.style.top=arm+'px';
+  tipL.style.height=tipR.style.height=flen+'px';
+  C={x,rod,s};
+}
+const zPile=i=>10+Math.round(G.pile[i].y/G.SH*100);
+const wait=s=>new Promise(r=>setTimeout(r,RM?0:s*1000));
+const D=s=>RM?0:s;
+
+/* state */
+let held=null,busy=false,queued=null,C=null;
+
+function placeAll(){
+  layout();
+  boxes.forEach((b,i)=>{if(i!==held){setBox(i,G.pile[i],0);b.el.style.zIndex=zPile(i)}});
+  if(held!==null){setBox(held,G.lift,0);setClaw(G.lift.x,rodFor(G.lift),G.lift,0)}
+  else setClaw(C?Math.min(C.x,G.SW-40):G.SW/2,36,G.pile[0],0);
+}
+
+async function run(i){
+  if(held===i){boxes[i].heading.focus({preventScroll:true});return}
+  // 1. put back what we're holding
+  if(held!==null){
+    const j=held,b=boxes[j];
+    b.el.classList.remove('open');b.inside.setAttribute('inert','');
+    await wait(.45);
+    const s=G.pile[j];
+    setBox(j,s,D(.85));setClaw(s.x,rodFor(s),s,D(.85));
+    await wait(.85);
+    claw.classList.add('open');await wait(.24);
+    b.el.classList.remove('held');b.el.style.zIndex=zPile(j);held=null;
+  }
+  // 2. travel above the new one, fingers open
+  const s=G.pile[i];
+  claw.classList.add('open');
+  setClaw(s.x,36,s,D(.75));await wait(.75);
+  // 3. drop
+  setClaw(s.x,rodFor(s),s,D(.56));await wait(.56);
+  // 4. grip
+  claw.classList.remove('open');await wait(.24);
+  // 5. lift to top centre, straighten and grow
+  held=i;const b=boxes[i];b.el.classList.add('held');b.el.style.zIndex=500;
+  setBox(i,G.lift,D(.95));setClaw(G.lift.x,rodFor(G.lift),G.lift,D(.95));
+  await wait(.95);
+  // 6. doors open
+  b.inside.removeAttribute('inert');b.el.classList.add('open');
+  await wait(.75);
+  // 7. focus the heading
+  b.heading.focus({preventScroll:true});
+}
+
+async function pick(i){
+  if(busy){queued=i;return}
+  busy=true;
+  try{await run(i)}finally{busy=false}
+  if(queued!==null){const q=queued;queued=null;if(q!==held)pick(q)}
+}
+
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.go)));
+document.querySelector('.logo').addEventListener('click',e=>{e.preventDefault();pick(0)});
+addEventListener('keydown',e=>{if(e.key==='Escape')pick(0)});
+
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(!busy)placeAll();else{const f=()=>busy?setTimeout(f,200):placeAll();f()}},150)});
+
+placeAll();
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{if(!busy&&held===null)placeAll()});
+setTimeout(()=>pick(0),500);
+})();
+</script>
+</body>
+</html>
